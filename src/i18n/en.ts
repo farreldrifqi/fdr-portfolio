@@ -110,9 +110,9 @@ export const enCopy = {
     },
     fields: {
       nameLabel: 'Your Name',
-      namePlaceholder: 'e.g. Nadia Putri',
+      namePlaceholder: 'e.g. Farrel Danendra',
       emailLabel: 'Email Address',
-      emailPlaceholder: 'nadia@company.com',
+      emailPlaceholder: 'farrel@company.com',
       messageLabel: 'Message',
       messagePlaceholder: 'Tell me about the internship role, project scope, or idea...',
       requiredMark: 'required',

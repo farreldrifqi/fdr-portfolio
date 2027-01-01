@@ -112,9 +112,9 @@ export const idCopy: CopySchema = {
     },
     fields: {
       nameLabel: 'Nama Anda',
-      namePlaceholder: 'mis. Nadia Putri',
+      namePlaceholder: 'mis. Farrel Danendra',
       emailLabel: 'Alamat Email',
-      emailPlaceholder: 'nadia@perusahaan.com',
+      emailPlaceholder: 'farrel@perusahaan.com',
       messageLabel: 'Pesan',
       messagePlaceholder: 'Ceritakan tentang peluang magang, lingkup proyek, atau ide Anda...',
       requiredMark: 'wajib diisi',

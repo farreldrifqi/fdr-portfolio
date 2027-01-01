@@ -59,6 +59,7 @@ export interface Capability {
   title: LocalizedText;
   summary: LocalizedText;
   description: LocalizedText;
+  proof: LocalizedText;
   tools: string[];
 }
 

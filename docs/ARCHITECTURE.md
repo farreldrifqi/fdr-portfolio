@@ -67,7 +67,7 @@ d:\Portofolio\
 │   │   ├── ui/                 # Komponen dasar bergaya shadcn (Button, Badge, AuroraFlow WebGL2, ParticleTypography)
 │   │   ├── motion/             # Primitif gerak (MaskedText, TiltCard3D, Magnetic, ProfileCard)
 │   │   ├── layout/             # Layout, Navbar (scroll-spy + progress), CommandPalette (Ctrl+K), Footer, PageTransition
-│   │   ├── sections/           # HeroSection, ManifestoSection, ProjectsSection, CapabilitiesSection, ContactSection
+│   │   ├── sections/           # HeroSection, ManifestoSection, ProjectsSection, CapabilitiesSection, CapabilitySpecimen, ContactSection
 │   │   └── projects/           # ProjectSpotlight (v1), NextUpStrip (v1), [v2: ProjectCarousel]
 │   ├── data/
 │   │   ├── profile.ts          # Identitas, status, email, tautan sosial, CV
@@ -158,6 +158,15 @@ export interface Project {
   };
 }
 
+export interface Capability {
+  index: string;
+  title: LocalizedText;
+  summary: LocalizedText;
+  description: LocalizedText;
+  proof: LocalizedText;
+  tools: string[];
+}
+
 export type ContactTopic = 'internship' | 'freelance';
 
 export interface ContactPayload {
@@ -214,7 +223,7 @@ Mengadaptasi pola kamus teks yang sudah teruji di `javara-events-web`:
 1. Hanya menerima metode `POST` (selain itu kembalikan `405`).
 2. **Honeypot:** Jika field `website` terisi (bot), langsung kembalikan `200 { ok: true }` diam-diam tanpa memanggil Resend.
 3. **Validasi field:**
-   - `topic` ∈ `['internship', 'freelance', 'design', 'general']`
+   - `topic` ∈ `['internship', 'freelance']`
    - `name`: trimmed, 2–100 karakter
    - `email`: format email valid, maks 160 karakter
    - `message`: trimmed, 10–2.000 karakter

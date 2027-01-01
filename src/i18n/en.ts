@@ -85,7 +85,34 @@ export const enCopy = {
   capabilities: {
     headingPrefix: 'What I ',
     headingAccent: 'Build',
-    toggleDetails: 'Toggle details',
+    tabListLabel: 'Core engineering and design capabilities',
+    toolsLabel: 'Core stack & tools',
+    viewCaseStudy: 'See in Javara Events',
+    specimen: {
+      feTitle: 'Component State Machine',
+      feStates: {
+        idle: 'Idle',
+        loading: 'Pending',
+        ready: 'Delivered',
+      },
+      feButton: {
+        idle: 'Submit Brief',
+        loading: 'Sending...',
+        ready: 'Sent Successfully',
+      },
+      dsTitle: 'Design Tokens & Contrast',
+      dsRatioLabel: 'Contrast',
+      dsCanvasRole: 'Canvas Surface',
+      dsSelectToken: 'Select design token',
+      fsTitle: 'Serverless Request Trace',
+      fsRun: 'Simulate Flow',
+      fsRunning: 'Tracing...',
+      fsRateLimit: 'Rate limit: 5 req / 10m',
+      fsSteps: ['Client Payload', 'Validate & Guard', 'POST /api/contact', '200 OK · Resend'],
+      motionTitle: 'Editorial Easing Curve',
+      motionReplay: 'Replay',
+      motionChecks: ['tsc -b · strict', 'oxlint · 0 errors', '44px touch targets', 'Reduced-motion safe'],
+    },
   },
   contact: {
     wordmark: 'Contact',
@@ -250,7 +277,34 @@ export type CopySchema = {
   capabilities: {
     headingPrefix: string;
     headingAccent: string;
-    toggleDetails: string;
+    tabListLabel: string;
+    toolsLabel: string;
+    viewCaseStudy: string;
+    specimen: {
+      feTitle: string;
+      feStates: {
+        idle: string;
+        loading: string;
+        ready: string;
+      };
+      feButton: {
+        idle: string;
+        loading: string;
+        ready: string;
+      };
+      dsTitle: string;
+      dsRatioLabel: string;
+      dsCanvasRole: string;
+      dsSelectToken: string;
+      fsTitle: string;
+      fsRun: string;
+      fsRunning: string;
+      fsRateLimit: string;
+      fsSteps: readonly [string, string, string, string];
+      motionTitle: string;
+      motionReplay: string;
+      motionChecks: readonly [string, string, string, string];
+    };
   };
   contact: {
     wordmark: string;

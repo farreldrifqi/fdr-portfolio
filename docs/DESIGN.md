@@ -6,7 +6,7 @@ Dokumen ini menjadi satu-satunya pedoman visual, tipografi, warna, layout, dan i
 | :--- | :--- |
 | **Dokumen Terkait** | [PRD.md](PRD.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [WBS.md](WBS.md) · [CONTENT.md](CONTENT.md) |
 | **File Figma (`Final UI`)** | [Portfolio — Farrel Danendra (FDR)](https://www.figma.com/design/yNK88GFtgIjpzWoYrLdB8p) (`yNK88GFtgIjpzWoYrLdB8p`) |
-| **Versi** | v1.2 (30 Desember 2026) |
+| **Versi** | v1.3 (2 Januari 2027) |
 
 ---
 
@@ -130,9 +130,10 @@ Menggabungkan presisi *developer* dengan rasa *creative editorial* seperti refer
    - Judul section bersih *Selected **Work*** (tanpa eyebrow bernomor) diikuti wordmark raksasa Electric Cobalt **`Javara Events`**.
    - **3D Concave Cylindrical Edge-Blur Carousel** (`src/components/ui/concave-carousel.tsx`): ukuran kartu aktif sinkron via CSS tokens (`clamp(580px, min(52vw, 95vh), 960px)` di desktop, ~50–52% lebar layar), 8 tangkapan layar nyata Javara (Portal, Katalog, Detail, Pendaftaran, AI Promo Studio, Kelola Event, Pendaftar, Dashboard), *optical edge blur* yang larut ke `#F8FAFC`, drag inersia, navigasi keyboard + tombol `44 × 44 px`, counter `01 / 08`, dan Lightbox `<dialog>` klik-untuk-perbesar.
    - Di bawah carousel: ringkasan editorial, stack ringkas, tombol **`Read Case Study →`** & **`Live Site ↗`**, serta jangkar tipografi fakta nyata (`ID | EN`, `2026`).
-5. **Capabilities & Stack (Interactive Rows):**
+5. **Capabilities & Stack (Split Interactive Showcase):**
    - Judul section *What I **Build*** di atas kanvas `#F8FAFC` tanpa pembatas section.
-   - 4 baris horizontal dengan pemisah hairline internal (`01 Front-End Engineering`, `02 UI/UX & Design Systems`, `03 Full-Stack & Serverless Web`, `04 Creative Motion & Delivery`) yang menyala dengan `bg-accent-soft/80` + animasi *spring* saat hover/klik.
+   - Layout split 2 kolom (`lg:grid-cols-12`): kolom kiri (`role="tablist"`, `col-span-5`) memuat 4 baris tetap (`01 Front-End Engineering`, `02 UI/UX & Design Systems`, `03 Full-Stack & Serverless Web`, `04 Creative Motion & Delivery`) dengan garis indikator Cobalt `3px`, highlight `bg-accent-soft/85`, navigasi keyboard penuh (`ArrowUp`/`ArrowDown`/`Home`/`End`), dan tinggi konstan (`0px` lompatan/flicker); di mobile (`< 1024px`) tampil ringkas agar tab dan kartu langsung terlihat bersamaan.
+   - Kolom kanan (`role="tabpanel"` sticky, `col-span-7`) menampilkan **4 Live Interactive Craft Specimen** (`src/components/sections/CapabilitySpecimen.tsx`: State Machine komponen, Swatch Token & Kontras WCAG, Trace Request Serverless `POST /api/contact`, dan Kurva `--ease-editorial` + gerbang delivery), deskripsi, badge stack tanpa duplikasi, bukti proyek nyata, serta tautan langsung ke `/work/javara-events`.
 6. **Contact Section (Sticky Split-Screen Editorial + Holographic `ProfileCard` + Serverless Email):**
    - **Kolom Kiri (Sticky `100svh`, tanpa `border-r`):** Latar lembut `AuroraFlow` Light Cobalt dengan *feathering* halus di tepi atas, kanan, dan bawah (`.contact-aurora-feather`) agar melebur alami ke `#F8FAFC`, menampilkan **Holographic 3D `<ProfileCard />`** (potret transparan Farrel + pola `</>` + status ketersediaan + tombol `Contact` yang langsung memfokuskan form) di atas caption & wordmark raksasa `Contact` / `Kontak`.
    - **Kolom Kanan (Scrollable Editorial):**

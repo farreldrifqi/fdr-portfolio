@@ -70,7 +70,7 @@ export interface ExperienceItem {
   summary: LocalizedText;
 }
 
-export type ContactTopic = 'internship' | 'freelance' | 'design' | 'general';
+export type ContactTopic = 'internship' | 'freelance';
 
 export interface ContactPayload {
   topic: ContactTopic;

@@ -137,8 +137,8 @@ Menggabungkan presisi *developer* dengan rasa *creative editorial* seperti refer
    - **Kolom Kiri (Sticky `100svh`, tanpa `border-r`):** Latar lembut `AuroraFlow` Light Cobalt dengan *feathering* halus di tepi atas, kanan, dan bawah (`.contact-aurora-feather`) agar melebur alami ke `#F8FAFC`, menampilkan **Holographic 3D `<ProfileCard />`** (potret transparan Farrel + pola `</>` + status ketersediaan + tombol `Contact` yang langsung memfokuskan form) di atas caption & wordmark raksasa `Contact` / `Kontak`.
    - **Kolom Kanan (Scrollable Editorial):**
      - 2 paragraf pembuka ringkas tanpa *hard sell*.
-     - Tab aksesibel (`role="tablist"`, indikator underline WCAG 1.4.1): **`Send a Message`** (topic chips + form serverless `/api/contact` dengan field `bg-bg-surface`) & **`Schedule a Call`** (pemilih jadwal 30 menit WIB yang langsung mengisi brief pesan, dan otomatis berubah ke inline embed **Cal.com** saat `PROFILE.calUrl` diisi).
-     - Bar metadata 3 kolom: `Length (30 minutes)` · `Where (Google Meet)` · **Jam Jakarta real-time (`HH:MM:SS GMT+7`)** dalam `42dot Sans` `tabular-nums`.
+     - Form serverless `/api/contact` langsung di bawah intro dengan 2 pilihan topik fokus (**`Internship / Hiring`** & **`Freelance Project`**) dan field `bg-bg-surface`.
+     - Bar metadata 3 kolom: `Response (Within 24 hours)` · `Based in (Greater Jakarta, ID)` · **Jam Jakarta real-time (`HH:MM:SS GMT+7`)** dalam `42dot Sans` `tabular-nums`.
      - Email besar bergaris bawah (`farrelrifqi02@gmail.com`) + pill **`Copy`** & tautan sosial (`LinkedIn ↗`, `GitHub ↗`, `CV PDF ↗`).
 7. **Footer:**
    - Mengalir di atas kanvas `#F8FAFC` tanpa batas atas *full-bleed*.
@@ -172,7 +172,7 @@ Siap dipakai langsung sebagai teks riil di Figma (bukan *Lorem Ipsum*):
 | **Work Heading** | Selected *Work* | Karya *Pilihan* |
 | **Capabilities Heading** | What I *Build* | Yang Saya *Bangun* |
 | **Contact Heading** | Let's build something *meaningful.* | Mari bangun sesuatu yang *bermakna.* |
-| **Topic Chips** | `Internship / Hiring` · `Freelance Project` · `UI/UX Design` · `Say Hi` | `Peluang Magang` · `Proyek Freelance` · `Desain UI/UX` · `Sapa Saja` |
+| **Topic Chips** | `Internship / Hiring` · `Freelance Project` | `Peluang Magang` · `Proyek Freelance` |
 
 ---
 

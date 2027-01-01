@@ -39,7 +39,7 @@ export const enCopy = {
     emailCopied: 'Email Copied to Clipboard',
     downloadCv: 'Open / Download CV (PDF)',
     openLinkedin: 'Open LinkedIn Profile',
-    openGithub: 'Open Javara GitHub Repo',
+    openGithub: 'Open GitHub Profile',
   },
   hero: {
     portraitBadge: 'PORTRAIT 4:5',
@@ -93,35 +93,20 @@ export const enCopy = {
     introLead:
       "Whether you're hiring for a Front-End / Full-Stack internship or planning a responsive web project, I'd love to hear what you're building.",
     introBody:
-      "Send a quick brief below or pick a 30-minute intro call window. No hard sell — you'll get a clear, honest reply within 24 hours.",
-    tabListLabel: 'Choose how to get in touch',
-    tabMessage: 'Send a Message',
-    tabCall: 'Schedule a Call',
+      "Send a quick brief below — no hard sell, you'll get a clear, honest reply within 24 hours.",
     copyEmail: 'Copy',
     copiedEmail: 'Copied',
     preferEmail: 'Prefer email?',
     socialsLabel: 'Socials',
-    metaLengthLabel: 'Length',
-    metaLengthValue: '30 minutes',
-    metaWhereLabel: 'Where',
-    metaWhereValue: 'Google Meet',
+    metaResponseLabel: 'Response',
+    metaResponseValue: 'Within 24 hours',
+    metaLocationLabel: 'Based in',
+    metaLocationValue: 'Greater Jakarta, ID',
     metaTimeLabel: 'Jakarta Time',
-    callHeading: 'Pick a preferred window',
-    callDescription:
-      'Choose a day and time range in Jakarta time (WIB / GMT+7), then continue to send a quick note with your preferred slot.',
-    callDayLabel: 'Preferred day',
-    callTimeLabel: 'Time window (WIB)',
-    callDays: ['Tomorrow', 'In 2 days', 'This week', 'Next week'],
-    callTimes: ['09:00 – 11:00', '13:00 – 15:00', '16:00 – 18:00', '19:30 – 21:00'],
-    callContinue: 'Continue with this slot',
-    callTemplatePrefix: 'Hi Farrel, I would like to schedule a 30-minute Google Meet call',
-    callEmbedTitle: 'Book a 30-minute call via Cal.com',
     topicLegend: 'Topic',
     topics: {
       internship: 'Internship / Hiring',
       freelance: 'Freelance Project',
-      design: 'UI/UX Design',
-      general: 'Say Hi',
     },
     fields: {
       nameLabel: 'Your Name',
@@ -272,33 +257,19 @@ export type CopySchema = {
     panelCaption: string;
     introLead: string;
     introBody: string;
-    tabListLabel: string;
-    tabMessage: string;
-    tabCall: string;
     copyEmail: string;
     copiedEmail: string;
     preferEmail: string;
     socialsLabel: string;
-    metaLengthLabel: string;
-    metaLengthValue: string;
-    metaWhereLabel: string;
-    metaWhereValue: string;
+    metaResponseLabel: string;
+    metaResponseValue: string;
+    metaLocationLabel: string;
+    metaLocationValue: string;
     metaTimeLabel: string;
-    callHeading: string;
-    callDescription: string;
-    callDayLabel: string;
-    callTimeLabel: string;
-    callDays: readonly string[];
-    callTimes: readonly string[];
-    callContinue: string;
-    callTemplatePrefix: string;
-    callEmbedTitle: string;
     topicLegend: string;
     topics: {
       internship: string;
       freelance: string;
-      design: string;
-      general: string;
     };
     fields: {
       nameLabel: string;

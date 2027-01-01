@@ -12,7 +12,6 @@ export interface ProfileData {
   cvUrl: string;
   portraitUrl?: string;
   heroPortraitUrl?: string;
-  calUrl?: string;
   links: {
     linkedin: string;
     github?: string;
@@ -47,11 +46,9 @@ export const PROFILE: ProfileData = {
   portraitUrl: '/images/farrel-portrait.png',
   // Optional dedicated smart-casual cutout for the Hero architectural terrace (falls back to portraitUrl)
   heroPortraitUrl: undefined,
-  // Set your free Cal.com link (e.g. 'https://cal.com/farreldanendra/30min') to enable the live calendar embed automatically
-  calUrl: undefined,
   links: {
     linkedin: 'https://www.linkedin.com/in/farreldanendrarifqi',
-    github: 'https://github.com/ASAH-A26-CS286/javara-events-web',
+    github: 'https://github.com/farreldrifqi',
   },
   facts: [
     {

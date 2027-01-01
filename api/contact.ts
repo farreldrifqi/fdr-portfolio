@@ -1,13 +1,11 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { Resend } from 'resend';
 
-type ContactTopic = 'internship' | 'freelance' | 'design' | 'general';
+type ContactTopic = 'internship' | 'freelance';
 
 const TOPIC_LABELS: Record<ContactTopic, string> = {
   internship: 'Internship / Hiring',
   freelance: 'Freelance Project',
-  design: 'UI/UX Design',
-  general: 'General Inquiry',
 };
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

@@ -158,7 +158,7 @@ export interface Project {
   };
 }
 
-export type ContactTopic = 'internship' | 'freelance' | 'design' | 'general';
+export type ContactTopic = 'internship' | 'freelance';
 
 export interface ContactPayload {
   topic: ContactTopic;

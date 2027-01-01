@@ -2,15 +2,13 @@ import {
   AlertCircle,
   ArrowRight,
   ArrowUpRight,
-  Calendar,
   Check,
   CheckCircle2,
-  Clock,
   Copy,
   Loader2,
   Mail,
 } from 'lucide-react';
-import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { ProfileCard } from '@/components/motion/ProfileCard';
 import { AuroraFlow } from '@/components/ui/aurora-flow';
 import { Button } from '@/components/ui/button';
@@ -22,7 +20,7 @@ import { scrollToTarget } from '@/lib/scroll';
 import type { ContactTopic } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
-const TOPICS: ContactTopic[] = ['internship', 'freelance', 'design', 'general'];
+const TOPICS: ContactTopic[] = ['internship', 'freelance'];
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 interface FormValues {
@@ -40,7 +38,6 @@ interface FormErrors {
 }
 
 type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
-type ContactTab = 'message' | 'call';
 
 interface ClockParts {
   hm: string;
@@ -69,14 +66,7 @@ export function ContactSection() {
   const { copy, pick } = useLanguage();
   const { copied, copyEmail } = useCopyEmail(PROFILE.email);
   const headingId = useId();
-  const messageTabId = useId();
-  const callTabId = useId();
-  const messagePanelId = useId();
-  const callPanelId = useId();
 
-  const [activeTab, setActiveTab] = useState<ContactTab>('message');
-  const [selectedDayIdx, setSelectedDayIdx] = useState(0);
-  const [selectedTimeIdx, setSelectedTimeIdx] = useState(1);
   const [clock, setClock] = useState<ClockParts>(getJakartaClockParts);
 
   const [values, setValues] = useState<FormValues>({
@@ -92,8 +82,6 @@ export function ContactSection() {
   );
   const [submitState, setSubmitState] = useState<SubmitState>('idle');
 
-  const messageTabRef = useRef<HTMLButtonElement>(null);
-  const callTabRef = useRef<HTMLButtonElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
@@ -106,47 +94,14 @@ export function ContactSection() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const handleTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-      event.preventDefault();
-      const next: ContactTab = activeTab === 'message' ? 'call' : 'message';
-      setActiveTab(next);
-      (next === 'message' ? messageTabRef : callTabRef).current?.focus();
-    } else if (event.key === 'Home') {
-      event.preventDefault();
-      setActiveTab('message');
-      messageTabRef.current?.focus();
-    } else if (event.key === 'End') {
-      event.preventDefault();
-      setActiveTab('call');
-      callTabRef.current?.focus();
-    }
-  };
-
   const handleFocusContactForm = () => {
     setSubmitState('idle');
-    setActiveTab('message');
     window.setTimeout(() => {
       const target = nameRef.current;
       if (!target) return;
       scrollToTarget(target, { offset: -140 });
       target.focus({ preventScroll: true });
     }, 60);
-  };
-
-  const handleContinueWithSlot = () => {
-    const dayLabel = copy.contact.callDays[selectedDayIdx] ?? copy.contact.callDays[0];
-    const timeLabel = copy.contact.callTimes[selectedTimeIdx] ?? copy.contact.callTimes[0];
-    const proposed = `${copy.contact.callTemplatePrefix} (${dayLabel}, ${timeLabel} WIB / GMT+7).`;
-    setValues((prev) => ({
-      ...prev,
-      message: prev.message.trim().length > 0 ? prev.message : proposed,
-    }));
-    setSubmitState('idle');
-    setActiveTab('message');
-    window.setTimeout(() => {
-      nameRef.current?.focus();
-    }, 50);
   };
 
   const validateField = (field: 'name' | 'email' | 'message', raw: string): string | undefined => {
@@ -220,10 +175,6 @@ export function ContactSection() {
       setSubmitState('error');
     }
   };
-
-  const calEmbedSrc = PROFILE.calUrl
-    ? `${PROFILE.calUrl}${PROFILE.calUrl.includes('?') ? '&' : '?'}embed=true&theme=light&layout=month_view`
-    : undefined;
 
   return (
     <section
@@ -301,54 +252,9 @@ export function ContactSection() {
               </p>
             </div>
 
-            {/* Accessible Borderless Underline Tabs (Send a Message | Schedule a Call) */}
-            <div className="mt-12">
-              <div
-                role="tablist"
-                aria-label={copy.contact.tabListLabel}
-                onKeyDown={handleTabKeyDown}
-                className="flex flex-nowrap items-center gap-6 overflow-x-auto overflow-y-hidden border-b border-border-hairline"
-              >
-                <button
-                  ref={messageTabRef}
-                  id={messageTabId}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === 'message'}
-                  aria-controls={messagePanelId}
-                  tabIndex={activeTab === 'message' ? 0 : -1}
-                  onClick={() => setActiveTab('message')}
-                  className="contact-tab inline-flex min-h-12 shrink-0 cursor-pointer items-center gap-2 pb-3 text-sm font-medium text-text-muted transition-colors hover:text-text-primary"
-                >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  <span>{copy.contact.tabMessage}</span>
-                </button>
-
-                <button
-                  ref={callTabRef}
-                  id={callTabId}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === 'call'}
-                  aria-controls={callPanelId}
-                  tabIndex={activeTab === 'call' ? 0 : -1}
-                  onClick={() => setActiveTab('call')}
-                  className="contact-tab inline-flex min-h-12 shrink-0 cursor-pointer items-center gap-2 pb-3 text-sm font-medium text-text-muted transition-colors hover:text-text-primary"
-                >
-                  <Calendar className="h-4 w-4" aria-hidden="true" />
-                  <span>{copy.contact.tabCall}</span>
-                </button>
-              </div>
-
-              {/* Panel 1: Editorial Serverless Contact Form */}
-              <div
-                id={messagePanelId}
-                role="tabpanel"
-                aria-labelledby={messageTabId}
-                hidden={activeTab !== 'message'}
-              >
-                <div className="pt-8">
-                  {submitState === 'success' ? (
+            {/* Editorial Serverless Contact Form */}
+            <div className="mt-10">
+              {submitState === 'success' ? (
                     <div
                       role="status"
                       aria-live="polite"
@@ -625,131 +531,25 @@ export function ContactSection() {
                       </Button>
                     </form>
                   )}
-                </div>
-              </div>
-
-              {/* Panel 2: Live Cal.com Embed (when PROFILE.calUrl is set) or Working Quick Slot Picker */}
-              <div
-                id={callPanelId}
-                role="tabpanel"
-                aria-labelledby={callTabId}
-                hidden={activeTab !== 'call'}
-              >
-                <div className="pt-8">
-                  {calEmbedSrc ? (
-                    <div className="overflow-hidden rounded-2xl border border-border-hairline bg-bg-surface">
-                      <iframe
-                        src={calEmbedSrc}
-                        title={copy.contact.callEmbedTitle}
-                        loading="lazy"
-                        className="h-[540px] w-full border-0"
-                      />
-                    </div>
-                  ) : (
-                    <div className="space-y-6 rounded-2xl border border-border-hairline bg-bg-surface p-5 sm:p-7">
-                      <div className="space-y-1.5">
-                        <h3 className="text-base font-bold tracking-[-0.015em] text-text-primary">
-                          {copy.contact.callHeading}
-                        </h3>
-                        <p className="text-sm leading-relaxed text-text-secondary">
-                          {copy.contact.callDescription}
-                        </p>
-                      </div>
-
-                      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                        {/* Day picker */}
-                        <div className="space-y-2.5">
-                          <p className="font-mono text-xs font-medium text-text-muted">
-                            {copy.contact.callDayLabel}
-                          </p>
-                          <div className="grid grid-cols-2 gap-2">
-                            {copy.contact.callDays.map((day, idx) => {
-                              const active = selectedDayIdx === idx;
-                              return (
-                                <button
-                                  key={day}
-                                  type="button"
-                                  aria-pressed={active}
-                                  onClick={() => setSelectedDayIdx(idx)}
-                                  className={cn(
-                                    'min-h-11 cursor-pointer rounded-xl border px-3 py-2 text-sm font-medium transition-colors',
-                                    active
-                                      ? 'border-accent bg-accent text-bg-surface'
-                                      : 'border-border-input bg-bg-surface text-text-primary hover:border-text-primary',
-                                  )}
-                                >
-                                  {day}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-
-                        {/* Time slot picker */}
-                        <div className="space-y-2.5">
-                          <p className="font-mono text-xs font-medium text-text-muted">
-                            {copy.contact.callTimeLabel}
-                          </p>
-                          <div className="flex flex-col gap-2">
-                            {copy.contact.callTimes.map((slot, idx) => {
-                              const active = selectedTimeIdx === idx;
-                              return (
-                                <button
-                                  key={slot}
-                                  type="button"
-                                  aria-pressed={active}
-                                  onClick={() => setSelectedTimeIdx(idx)}
-                                  className={cn(
-                                    'inline-flex min-h-11 cursor-pointer items-center justify-between rounded-xl border px-3.5 py-2 font-mono text-xs font-medium transition-colors',
-                                    active
-                                      ? 'border-accent bg-accent-soft text-accent'
-                                      : 'border-border-input bg-bg-surface text-text-secondary hover:border-text-primary hover:text-text-primary',
-                                  )}
-                                >
-                                  <span>{slot}</span>
-                                  <Clock className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      </div>
-
-                      <Button
-                        type="button"
-                        size="lg"
-                        onClick={handleContinueWithSlot}
-                        className="w-full sm:w-auto"
-                      >
-                        <span>{copy.contact.callContinue}</span>
-                        <ArrowRight
-                          className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1"
-                          aria-hidden="true"
-                        />
-                      </Button>
-                    </div>
-                  )}
-                </div>
-              </div>
             </div>
 
-            {/* 3-Column Utility Metadata Row (Length · Where · Live Jakarta Time) */}
+            {/* 3-Column Utility Metadata Row (Response · Based in · Live Jakarta Time) */}
             <dl className="mt-14 grid grid-cols-1 gap-6 border-t border-border-hairline pt-8 sm:grid-cols-3">
               <div>
                 <dt className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-text-muted">
-                  {copy.contact.metaLengthLabel}
+                  {copy.contact.metaResponseLabel}
                 </dt>
                 <dd className="mt-1.5 text-lg font-medium text-text-primary">
-                  {copy.contact.metaLengthValue}
+                  {copy.contact.metaResponseValue}
                 </dd>
               </div>
 
               <div>
                 <dt className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-text-muted">
-                  {copy.contact.metaWhereLabel}
+                  {copy.contact.metaLocationLabel}
                 </dt>
                 <dd className="mt-1.5 text-lg font-medium text-text-primary">
-                  {copy.contact.metaWhereValue}
+                  {copy.contact.metaLocationValue}
                 </dd>
               </div>
 

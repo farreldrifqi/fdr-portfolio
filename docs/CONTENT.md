@@ -20,7 +20,7 @@ Dokumen ini menyimpan **seluruh data faktual dan teks riil** yang diverifikasi d
 | **Status Ketersediaan (ID)** | Tersedia untuk Magang & Freelance |
 | **Email Tujuan (Inbox & Copy)** | `farrelrifqi02@gmail.com` |
 | **LinkedIn** | `https://www.linkedin.com/in/farreldanendrarifqi` |
-| **GitHub** | `[TODO: tambahkan URL profil GitHub pribadi Farrel]` |
+| **GitHub** | `https://github.com/farreldrifqi` |
 | **Figma / Dribbble / Behance** | `[TODO: opsional]` |
 | **Berkas CV PDF (untuk tombol Download CV)** | `public/CV-Farrel-Danendra-Rifqi.pdf` *(disalin dari `CV ATS 2026 - Farrel Danendra Rifqi.pdf`)* |
 | **Foto Portrait Hero (`4:5`)** | `public/images/farrel-portrait.png` *(cutout transparan 4:5 `800×1000`, alpha matting + de-spill)* |

@@ -65,3 +65,4 @@ Sebelum melaporkan paket kerja kode selesai atau melakukan commit:
 2. Cek tampilan & interaksi di viewport **`360px` (mobile)** dan **`1280px` (desktop)** — pastikan tidak ada horizontal overflow (terutama pada *Giant Display Wordmark*).
 3. Uji ganti bahasa **`ID ↔ EN`** pada rute `/` dan `/work/javara-events`.
 4. Commit ditulis singkat dan jelas dalam Bahasa Indonesia yang menjelaskan perubahan nyata.
+5. Setelah seluruh verifikasi lolos, langsung *stage* hanya file proyek yang relevan (jangan ikutkan file lokal tak terkait), lakukan `git commit`, lalu `git push origin main` agar Vercel otomatis men-deploy versi produksi terbaru.

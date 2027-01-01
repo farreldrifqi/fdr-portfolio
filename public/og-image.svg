@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F8FAFC"/>
+  <rect x="48" y="48" width="1104" height="534" rx="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="96" y="128" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="30" letter-spacing="-1">FDR<tspan fill="#2563EB">.</tspan></text>
+  <text x="1104" y="124" text-anchor="end" fill="#526077" font-family="ui-monospace, monospace" font-weight="500" font-size="16" letter-spacing="2">PORTFOLIO 2026 · JAKARTA, ID</text>
+  <text x="96" y="256" fill="#2563EB" font-family="ui-monospace, monospace" font-weight="600" font-size="18" letter-spacing="3">FRONT-END &amp; FULL-STACK WEB DEVELOPER</text>
+  <text x="96" y="368" fill="#3B82F6" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="108" letter-spacing="-4">Farrel Danendra</text>
+  <text x="96" y="446" fill="#475569" font-family="Georgia, serif" font-style="italic" font-size="38">Creative, responsive web craft — from Figma tokens to clean code.</text>
+  <rect x="96" y="492" width="248" height="44" rx="22" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="220" y="520" text-anchor="middle" fill="#2563EB" font-family="ui-monospace, monospace" font-weight="600" font-size="14">REACT 19 · TS · TAILWIND V4</text>
+</svg>

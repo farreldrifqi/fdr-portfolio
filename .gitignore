@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.env.local
+.env.*.local
+.vercel
+*.log
+*.docx
+CV ATS 2026 - *
+.DS_Store
+Thumbs.db
